@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "Vardi",
+    "slug": "vardi",
+    "owner": "mithford_again",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "vardi",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F3F1EA",
+    "android": {
+      "package": "com.mithford.vardi",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2B3620"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.mithford.vardi",
+      "supportsTablet": false
+    },
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "Vardi",
+      "shortName": "Vardi",
+      "themeColor": "#2B3620",
+      "backgroundColor": "#F3F1EA"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#2B3620",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180
+        }
+      ],
+      "expo-video",
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
