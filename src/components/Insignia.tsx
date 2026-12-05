@@ -3,7 +3,8 @@ import Svg, { Circle, Defs, G, Line, LinearGradient, Path, Pattern, Polygon, Rec
 import type { RankId } from '@/data/ranks';
 import { forceById, type ForceId } from '@/data/forces';
 import { useGame } from '@/store/game';
-import { FacetStar, METALS, useSvgId, type Metal } from './svgParts';
+import { FacetStar, useSvgId, type Metal } from './svgParts';
+import { EMBLEM_H, EMBLEM_LIGHT, EMBLEM_LINES, EMBLEM_SILHOUETTE, EMBLEM_W } from './emblemPaths';
 
 /** White-metal devices, as worn on CAPF shoulder boards. */
 const S: Metal = { light: '#FFFFFF', mid: '#D5D9DD', dark: '#8E979F', edge: '#4A5258' };
@@ -29,53 +30,26 @@ const SPEC: Record<RankId, Spec> = {
 };
 
 // Height each device takes on the board, and the scale it is drawn at.
-const H: Record<Device, number> = { emblem: 46, star: 29, stars2: 27, sword: 36 };
-const SCALE: Record<Device, number> = { emblem: 1.32, star: 1, stars2: 1, sword: 1.16 };
+const H: Record<Device, number> = { emblem: 49, star: 29, stars2: 27, sword: 36 };
+const SCALE: Record<Device, number> = { emblem: 1.15, star: 1, stars2: 1, sword: 1.16 };
 
 // Shoulder board: straight sides and a gabled point towards the collar.
 const BOARD = 'M12 44 L50 8 L88 44 V164 H12 Z';
 const PATCH = 'M10 34 H90 V150 H10 Z';
 
 /**
- * A stylised lion capital (three lions over a wheeled abacus), standing in for the
- * State Emblem. Swap this component if the client licenses the official artwork.
+ * The national emblem (lion capital) in white metal, traced from the client's artwork
+ * (src/components/emblemPaths.ts). Drawn 40 units tall, centred on (cx, cy).
  */
 function Emblem({ cx, cy }: { cx: number; cy: number }) {
-  const mane = (x: number, y: number, r: number, n = 14) => {
-    const pts: string[] = [];
-    for (let i = 0; i < n * 2; i++) {
-      const a = (i / (n * 2)) * Math.PI * 2;
-      const rr = i % 2 ? r : r * 0.8;
-      pts.push(`${x + rr * Math.cos(a)},${y + rr * Math.sin(a)}`);
-    }
-    return pts.join(' ');
-  };
-  const top = cy - 17.5;
+  const h = 40;
+  const k = h / EMBLEM_H;
+  const w = EMBLEM_W * k;
   return (
-    <G>
-      {/* side lions, facing out */}
-      <Polygon points={mane(cx - 8.5, top + 9, 6.2)} fill={S.mid} stroke={S.edge} strokeWidth={0.5} />
-      <Polygon points={mane(cx + 8.5, top + 9, 6.2)} fill={S.dark} stroke={S.edge} strokeWidth={0.5} />
-      <Path d={`M${cx - 12} ${top + 9} q-3 1 -4 4 l3 1 z`} fill={S.light} stroke={S.edge} strokeWidth={0.4} />
-      <Path d={`M${cx + 12} ${top + 9} q3 1 4 4 l-3 1 z`} fill={S.mid} stroke={S.edge} strokeWidth={0.4} />
-      {/* lion bodies */}
-      <Path d={`M${cx - 14} ${top + 23} Q${cx - 14} ${top + 13} ${cx - 7} ${top + 12} H${cx + 7} Q${cx + 14} ${top + 13} ${cx + 14} ${top + 23} Z`} fill={S.mid} stroke={S.edge} strokeWidth={0.5} />
-      <Line x1={cx - 9} y1={top + 15} x2={cx - 9} y2={top + 23} stroke={S.dark} strokeWidth={0.8} />
-      <Line x1={cx + 9} y1={top + 15} x2={cx + 9} y2={top + 23} stroke={S.dark} strokeWidth={0.8} />
-      {/* centre lion, facing front */}
-      <Polygon points={mane(cx, top + 7, 7.4, 16)} fill={S.light} stroke={S.edge} strokeWidth={0.55} />
-      <Circle cx={cx} cy={top + 7.6} r={3.6} fill={S.mid} stroke={S.edge} strokeWidth={0.4} />
-      <Circle cx={cx - 1.3} cy={top + 6.8} r={0.55} fill={S.edge} />
-      <Circle cx={cx + 1.3} cy={top + 6.8} r={0.55} fill={S.edge} />
-      <Path d={`M${cx - 1.2} ${top + 9.4} Q${cx} ${top + 10.6} ${cx + 1.2} ${top + 9.4}`} stroke={S.edge} strokeWidth={0.45} fill="none" />
-      <Path d={`M${cx - 4} ${top + 13} Q${cx} ${top + 17} ${cx + 4} ${top + 13} V${top + 23} H${cx - 4} Z`} fill={S.light} stroke={S.edge} strokeWidth={0.45} />
-      {/* abacus with the wheel */}
-      <Rect x={cx - 15} y={top + 23} width={30} height={6.5} rx={1} fill={S.mid} stroke={S.edge} strokeWidth={0.55} />
-      <Circle cx={cx} cy={top + 26.25} r={2.4} fill={S.light} stroke={S.edge} strokeWidth={0.45} />
-      <Circle cx={cx} cy={top + 26.25} r={0.6} fill={S.edge} />
-      <Path d={`M${cx - 12} ${top + 25} l3 0 l-1 2.5 z M${cx + 12} ${top + 25} l-3 0 l1 2.5 z`} fill={S.dark} />
-      {/* bell-shaped lotus base */}
-      <Path d={`M${cx - 11} ${top + 29.5} Q${cx} ${top + 35} ${cx + 11} ${top + 29.5} Z`} fill={S.dark} stroke={S.edge} strokeWidth={0.45} />
+    <G transform={`translate(${cx - w / 2} ${cy - h / 2}) scale(${k})`}>
+      <Path d={EMBLEM_SILHOUETTE} fill="#9AA2AA" fillRule="evenodd" />
+      <Path d={EMBLEM_LIGHT} fill="#F4F6F8" fillRule="evenodd" />
+      <Path d={EMBLEM_LINES} fill="#3E454B" fillRule="evenodd" />
     </G>
   );
 }

@@ -104,9 +104,10 @@ Package name: `com.mithford.vardi`.
   on sleeve patches (Sr Ct 2, HC 3), stars over the red-and-blue strip (ASI to Inspector),
   three stars for AC, the emblem with stars from DC to DIG, and the crossed sword and baton
   for IG and DG, on green gabled boards with the force's title (BSF, ITBP, CRPF, SSB or
-  CISF) at the foot. The emblem is a stylised lion capital. **Before launch**, check use of
-  the State Emblem with the client: the State Emblem of India (Prohibition of Improper Use)
-  Act, 2005 restricts it, so the `Emblem` component is kept separate to swap out.
+  CISF) at the foot. The national emblem is traced to vector from the artwork the client
+  supplied (`src/components/emblemPaths.ts`). **Before launch**, confirm the rights to that
+  artwork and the use of the State Emblem: the State Emblem of India (Prohibition of
+  Improper Use) Act, 2005 restricts it. The `Emblem` component is kept separate to swap out.
   Medals (`src/components/Medal.tsx`) are struck bronze, silver and gold on woven ribbons.
 - State: Zustand, saved on the device (`src/store/game.ts`). XP, ranks, streaks, medals,
   daily orders and purchases.
