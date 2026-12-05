@@ -120,7 +120,7 @@ export function CourseRow({ c }: { c: Course }) {
     <Tap onPress={() => router.push(`/course/${c.id}`)} scale={0.98} style={[{ marginHorizontal: 20, marginBottom: 10, backgroundColor: C.surface, borderRadius: R.lg, padding: 12, flexDirection: 'row', gap: 14, alignItems: 'center' }, shadow(1)]}>
       <CourseCover c={c} />
       <View style={{ flex: 1, gap: 3 }}>
-        <T v="label" style={{ fontSize: 10, color: topicById(c.topic).color }}>{c.exam}</T>
+        <T v="label" style={{ fontSize: 10, color: C.brass }}>CAPF AC · {c.subjects.length} subjects</T>
         <T v="title" numberOfLines={1}>{c.title}</T>
         {unlocked && done > 0 ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3 }}>
@@ -128,7 +128,7 @@ export function CourseRow({ c }: { c: Course }) {
             <T v="small" style={{ fontSize: 12 }}>{done}/{c.lessons.length}</T>
           </View>
         ) : (
-          <T v="small">{c.lessons.length} lessons · ★ {c.rating}</T>
+          <T v="small">{c.lessons.length} videos · {c.subjects.length * 2} PDFs · ★ {c.rating}</T>
         )}
       </View>
       {owned ? <Chip label="Owned" bg={C.greenSoft} color={C.green} icon="check" /> : <Chip label={inr(c.price)} bg={c.price ? C.brassSoft : C.greenSoft} color={c.price ? '#7A5408' : C.green} />}

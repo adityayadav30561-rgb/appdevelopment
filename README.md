@@ -1,7 +1,7 @@
 # Vardi: CAPF-inspired learning and duel app (client demo)
 
-An Expo (React Native) app for CAPF, SSC GD and CPO aspirants. Users study free and paid
-courses, practise MCQs, duel other aspirants live, keep a daily streak, earn medals and
+An Expo (React Native) app for CAPF Assistant Commandant aspirants. Users study free and paid
+batches, practise MCQs, duel other aspirants live, keep a daily streak, earn medals and
 rank up through 13 CAPF-pattern ranks from Constable to Director General.
 
 One codebase runs as a **web link** (EAS Hosting, like `toyscartel.expo.app`) and as an
@@ -11,18 +11,24 @@ One codebase runs as a **web link** (EAS Hosting, like `toyscartel.expo.app`) an
 
 | Area | Screens |
 |---|---|
-| Enlist | Onboarding, enlistment form (name, target exam, optional demo progress) |
+| Enlist | Onboarding, demo Google sign-in, enlistment form (name, target force: BSF, ITBP, CRPF, SSB or CISF, optional demo progress) |
+| App tour | Guided walkthrough on the first visit to Base: spotlights each section and tab. Replay it from Service book › App tour |
 | Base | Rank card with XP bar, quick duel, practice / challenge / ranked tiles, daily orders, continue learning, recent duels |
 | Duel | Duel HQ, live matchmaking (radar), private rooms by 4-digit code, training opponent, live duel (60 s, 10 Q), result with XP breakdown and answer review |
 | Ranks | Weekly and all-time leaderboard with podium, 13-rank ladder |
-| Academy | Free and premium courses, course detail, demo checkout, video lessons, drills and mocks |
+| Academy | Genesis Batch, Articulate Batch, Free Batch, Free Batch 2. Batch › subjects › Videos and PDFs tabs. A video shows key notes and, below them, that lecture's PDF. In-app PDF reader with download |
 | Practice | Topic drills with instant explanations (80 checked questions in 4 topics) |
 | Service book | Profile, stats, ribbon rack, medals (12), streak and streak shields, career path |
 | Moments | Promotion ceremony, medal toasts, streak-broken sheet with shield |
 
 Demo-only: the **Demo controls** card on the Service tab (+500 XP, miss 2 days,
-trigger a promotion, sign out). The checkout takes no money. Course names, prices and
-instructors are sample data, and lessons play a sample clip.
+trigger a promotion, sign out). Google sign-in is a demo account chooser: no Google account
+is used. The checkout takes no money. Prices, lecture notes and PDFs are sample data, and
+videos play a sample clip.
+
+The syllabus (subjects, lectures, key notes) lives in `src/data/syllabus.json`.
+`python3 scripts/make-pdfs.py` rebuilds the sample PDFs and their page previews in
+`public/pdfs/` from it (needs reportlab and poppler).
 
 Open `/design-kit` to see every insignia, medal and ribbon on one page.
 
@@ -72,7 +78,10 @@ npm run deploy:web   # production: https://vardi.expo.app
 ```
 
 The first run links the project to the account with `eas init`. On a phone, open the link
-and use **Add to Home Screen**: it launches full-screen with its own icon.
+and tap **Install**: Chrome installs it as a real app (in the app drawer, no Chrome badge),
+because the site has a complete manifest (`public/manifest.json`, with `id` and `any` and
+`maskable` icons) and a service worker with a fetch handler (`public/sw.js`, registered in
+production only). The worker also caches the app so it opens offline.
 
 ## Android APK (later)
 
@@ -91,11 +100,14 @@ Package name: `com.mithford.vardi`.
   Android browsers), no pinch-zoom or bounce, safe areas, phone-width frame on desktop,
   installable manifest (`scripts/postexport-web.mjs`).
 - Type: Barlow Condensed for display and numbers; system UI font for body.
-- Insignia (`src/components/Insignia.tsx`) and medals (`src/components/Medal.tsx`) are
-  original vector art: cloth shoulder boards with twill texture, cut-facet brass stars,
-  gold-lace chevrons, the red-and-navy strip, a laurel crest (standing in for the State
-  Emblem, which can't be used commercially), and crossed sword and baton. Medals are
-  struck bronze, silver and gold on woven ribbons.
+- Insignia (`src/components/Insignia.tsx`) follow the CAPF pattern in vector: red chevrons
+  on sleeve patches (Sr Ct 2, HC 3), stars over the red-and-blue strip (ASI to Inspector),
+  three stars for AC, the emblem with stars from DC to DIG, and the crossed sword and baton
+  for IG and DG, on green gabled boards with the force's title (BSF, ITBP, CRPF, SSB or
+  CISF) at the foot. The emblem is a stylised lion capital. **Before launch**, check use of
+  the State Emblem with the client: the State Emblem of India (Prohibition of Improper Use)
+  Act, 2005 restricts it, so the `Emblem` component is kept separate to swap out.
+  Medals (`src/components/Medal.tsx`) are struck bronze, silver and gold on woven ribbons.
 - State: Zustand, saved on the device (`src/store/game.ts`). XP, ranks, streaks, medals,
   daily orders and purchases.
 

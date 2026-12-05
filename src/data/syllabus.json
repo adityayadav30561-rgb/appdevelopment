@@ -1,0 +1,464 @@
+{
+  "_note": "Sample CAPF AC syllabus for the demo. Read by src/data/content.ts and scripts/make-pdfs.py.",
+  "subjects": [
+    {
+      "id": "history",
+      "name": "History",
+      "paper": "Paper I",
+      "practice": "gk",
+      "color": "#8C5A2E",
+      "soft": "#F2E6D8",
+      "lectures": [
+        {
+          "title": "Harappa to the Mauryas",
+          "mins": 22,
+          "notes": [
+            "Harappan sites to know: Lothal (dockyard), Dholavira (water reservoirs), Kalibangan (ploughed field), Mohenjo-daro (Great Bath).",
+            "The Rig Veda is the oldest Veda; the Early Vedic economy was pastoral.",
+            "Sixteen Mahajanapadas existed by the 6th century BCE; Magadha rose to dominate them.",
+            "Ashoka fought the Kalinga war around 261 BCE and then spread dhamma through rock and pillar edicts."
+          ]
+        },
+        {
+          "title": "Sultanate, Mughals and Vijayanagara",
+          "mins": 24,
+          "notes": [
+            "Qutbuddin Aibak founded the Delhi Sultanate in 1206.",
+            "Alauddin Khalji introduced market price control and a standing army paid in cash.",
+            "Babur defeated Ibrahim Lodi at the First Battle of Panipat in 1526.",
+            "Akbar's mansabdari system ranked nobles by zat and sawar.",
+            "Harihara and Bukka founded the Vijayanagara empire in 1336."
+          ]
+        },
+        {
+          "title": "1857 and the reform movements",
+          "mins": 19,
+          "notes": [
+            "The revolt began at Meerut on 10 May 1857.",
+            "Leaders: Rani Lakshmibai (Jhansi), Begum Hazrat Mahal (Lucknow), Kunwar Singh (Bihar), Nana Saheb (Kanpur).",
+            "The Government of India Act 1858 ended East India Company rule.",
+            "Raja Ram Mohan Roy founded the Brahmo Samaj (1828); Dayanand Saraswati the Arya Samaj (1875)."
+          ]
+        },
+        {
+          "title": "The national movement, 1885 to 1947",
+          "mins": 26,
+          "notes": [
+            "The Indian National Congress was founded in Bombay in 1885; W. C. Bonnerjee presided.",
+            "Bengal was partitioned in 1905, which sparked the Swadeshi movement.",
+            "Gandhi withdrew Non-Cooperation (1920-22) after Chauri Chaura.",
+            "The Dandi Salt March began on 12 March 1930.",
+            "The Quit India resolution was passed on 8 August 1942."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polity",
+      "name": "Polity",
+      "paper": "Paper I",
+      "practice": "gk",
+      "color": "#1E3560",
+      "soft": "#DDE3EF",
+      "lectures": [
+        {
+          "title": "Making of the Constitution",
+          "mins": 18,
+          "notes": [
+            "The Constituent Assembly first met on 9 December 1946.",
+            "B. R. Ambedkar chaired the Drafting Committee.",
+            "The Constitution was adopted on 26 November 1949 and came into force on 26 January 1950.",
+            "The 42nd Amendment (1976) added 'socialist', 'secular' and 'integrity' to the Preamble."
+          ]
+        },
+        {
+          "title": "Fundamental Rights, Duties and DPSP",
+          "mins": 23,
+          "notes": [
+            "Fundamental Rights are in Part III, Articles 12 to 35.",
+            "Ambedkar called Article 32, the right to constitutional remedies, the heart and soul of the Constitution.",
+            "Fundamental Duties (Part IVA, Article 51A) were added by the 42nd Amendment on the Swaran Singh Committee's advice.",
+            "Directive Principles (Part IV) cannot be enforced in court but guide law-making."
+          ]
+        },
+        {
+          "title": "Parliament and the President",
+          "mins": 21,
+          "notes": [
+            "The Rajya Sabha is permanent: one-third of its members retire every two years.",
+            "The Speaker certifies a Money Bill (Article 110); the Rajya Sabha can only delay it by 14 days.",
+            "The President is elected by the elected members of Parliament and the State Assemblies.",
+            "A National Emergency is declared under Article 352."
+          ]
+        },
+        {
+          "title": "Judiciary and federalism",
+          "mins": 20,
+          "notes": [
+            "The Supreme Court is set up under Article 124.",
+            "Kesavananda Bharati (1973) laid down the basic structure doctrine.",
+            "The Seventh Schedule has the Union, State and Concurrent Lists.",
+            "Police and public order are State subjects; the CAPFs come under the Union Ministry of Home Affairs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "paper": "Paper I",
+      "practice": "gk",
+      "color": "#2E6B4A",
+      "soft": "#DCEBE1",
+      "lectures": [
+        {
+          "title": "Physiography of India",
+          "mins": 20,
+          "notes": [
+            "The Himalaya has three parallel ranges: the Himadri, the Himachal and the Shiwalik.",
+            "The Western Ghats are continuous; the Eastern Ghats are broken by rivers.",
+            "The Peninsular Plateau is the oldest landmass of India.",
+            "The Thar Desert lies west of the Aravalli, the oldest fold mountains in India."
+          ]
+        },
+        {
+          "title": "Rivers and drainage",
+          "mins": 22,
+          "notes": [
+            "The Ganga forms at Devprayag where the Bhagirathi meets the Alaknanda.",
+            "The Narmada and the Tapi flow west through rift valleys.",
+            "The Godavari is the longest peninsular river, called the Dakshin Ganga.",
+            "The Brahmaputra enters India in Arunachal Pradesh as the Siang (Dihang)."
+          ]
+        },
+        {
+          "title": "Climate and the monsoon",
+          "mins": 17,
+          "notes": [
+            "The south-west monsoon usually reaches Kerala around 1 June.",
+            "Mawsynram and Cherrapunji in Meghalaya are among the wettest places on Earth.",
+            "The retreating monsoon brings Tamil Nadu most of its rain, from October to December.",
+            "Western disturbances bring winter rain to north-west India."
+          ]
+        },
+        {
+          "title": "India's borders and who guards them",
+          "mins": 24,
+          "notes": [
+            "India's longest land border is with Bangladesh, about 4,096 km.",
+            "The McMahon Line marks the eastern boundary with China; the Radcliffe Line divided India and Pakistan in 1947.",
+            "BSF guards the Pakistan and Bangladesh borders; ITBP the China border.",
+            "SSB guards the Nepal and Bhutan borders; the Assam Rifles the Myanmar border."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy",
+      "name": "Economy",
+      "paper": "Paper I",
+      "practice": "gk",
+      "color": "#7A5408",
+      "soft": "#F5E9C8",
+      "lectures": [
+        {
+          "title": "National income basics",
+          "mins": 18,
+          "notes": [
+            "GDP counts output within India's borders; GNP adds net income from abroad.",
+            "The current base year for GDP is 2011-12.",
+            "The National Statistics Office, under MoSPI, releases the GDP estimates.",
+            "Fiscal deficit is total expenditure minus total receipts, excluding borrowings."
+          ]
+        },
+        {
+          "title": "RBI and monetary policy",
+          "mins": 21,
+          "notes": [
+            "The RBI was set up in 1935 and nationalised in 1949.",
+            "A six-member Monetary Policy Committee sets the repo rate.",
+            "The inflation target is 4 per cent, with a band of 2 per cent either side.",
+            "CRR is kept as cash with the RBI; SLR is kept by the bank in liquid assets."
+          ]
+        },
+        {
+          "title": "Budget and taxation",
+          "mins": 19,
+          "notes": [
+            "The Union Budget is the Annual Financial Statement under Article 112.",
+            "GST began on 1 July 2017 through the 101st Constitutional Amendment.",
+            "The GST Council is set up under Article 279A, chaired by the Union Finance Minister.",
+            "Income tax is direct; GST is indirect."
+          ]
+        },
+        {
+          "title": "Planning and flagship schemes",
+          "mins": 17,
+          "notes": [
+            "The Planning Commission (1950) was replaced by NITI Aayog on 1 January 2015.",
+            "The 12th Five-Year Plan (2012-17) was the last.",
+            "MGNREGA (2005) guarantees 100 days of wage work a year to rural households.",
+            "Pradhan Mantri Jan Dhan Yojana (2014) opened zero-balance bank accounts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "General Science",
+      "paper": "Paper I",
+      "practice": "gk",
+      "color": "#2D6C8C",
+      "soft": "#DAEAF2",
+      "lectures": [
+        {
+          "title": "Physics in daily life",
+          "mins": 20,
+          "notes": [
+            "Newton's third law: every action has an equal and opposite reaction (rocket propulsion).",
+            "Sound travels at about 343 m/s in air and faster in water and steel.",
+            "A mirage is caused by refraction through layers of hot air.",
+            "The SI unit of current is the ampere; of power, the watt."
+          ]
+        },
+        {
+          "title": "Chemistry basics",
+          "mins": 18,
+          "notes": [
+            "pH 7 is neutral; below 7 is acidic and above 7 is basic.",
+            "Baking soda is sodium bicarbonate (NaHCO3).",
+            "Acids turn blue litmus red; bases turn red litmus blue.",
+            "Rusting needs both oxygen and water."
+          ]
+        },
+        {
+          "title": "The human body",
+          "mins": 19,
+          "notes": [
+            "Red blood cells live about 120 days.",
+            "The pancreas secretes insulin; the liver is the largest gland.",
+            "Lack of vitamin C causes scurvy; lack of vitamin D causes rickets.",
+            "Blood group O negative is the universal donor."
+          ]
+        },
+        {
+          "title": "Defence science and technology",
+          "mins": 22,
+          "notes": [
+            "DRDO was formed in 1958.",
+            "BrahMos is a supersonic cruise missile built with Russia.",
+            "INS Vikrant, India's first home-built aircraft carrier, was commissioned in 2022.",
+            "Tejas is India's Light Combat Aircraft, built by HAL."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "current",
+      "name": "Current Affairs and Security",
+      "paper": "Paper I",
+      "practice": "gk",
+      "color": "#8C3B2E",
+      "soft": "#F2DEDA",
+      "lectures": [
+        {
+          "title": "How to read the news for CAPF",
+          "mins": 14,
+          "notes": [
+            "Track five beats: internal security, borders, defence, governance and the economy.",
+            "Note each issue with its cause, the government response and one way forward.",
+            "Revise monthly; questions often come from events of the last 12 to 18 months.",
+            "Use your notes for Paper II essays as well as Paper I."
+          ]
+        },
+        {
+          "title": "Internal security challenges",
+          "mins": 24,
+          "notes": [
+            "The main threats: Left Wing Extremism, insurgency in the North-East, militancy in Jammu and Kashmir, and cross-border crime.",
+            "The NIA was set up in 2008 after the Mumbai attacks.",
+            "UAPA is the main anti-terror law.",
+            "CRPF is the lead force for counter-insurgency and LWE operations."
+          ]
+        },
+        {
+          "title": "Know your forces",
+          "mins": 18,
+          "notes": [
+            "Raising years: CRPF 1939, ITBP 1962, SSB 1963, BSF 1965, CISF 1969.",
+            "The post of Chief of Defence Staff was created in 2019.",
+            "NSG, the Black Cats, was raised in 1984 for counter-terror operations.",
+            "An Assistant Commandant, recruited through UPSC CAPF (AC), commands a company."
+          ]
+        },
+        {
+          "title": "Gallantry awards",
+          "mins": 12,
+          "notes": [
+            "The Param Vir Chakra is the highest wartime gallantry award.",
+            "The Ashoka Chakra is the highest peacetime gallantry award.",
+            "Wartime order: Param Vir Chakra, Maha Vir Chakra, Vir Chakra.",
+            "Peacetime order: Ashoka Chakra, Kirti Chakra, Shaurya Chakra."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reasoning",
+      "name": "Reasoning and Aptitude",
+      "paper": "Paper I",
+      "practice": "reasoning",
+      "color": "#3B4A2A",
+      "soft": "#E5E9D7",
+      "lectures": [
+        {
+          "title": "Number and letter series",
+          "mins": 15,
+          "notes": [
+            "Check the differences first, then the ratios, then alternate terms.",
+            "Squares and cubes up to 30 save time; learn them.",
+            "For letters, convert to positions (A = 1 ... Z = 26).",
+            "If two patterns alternate, split the series into two."
+          ]
+        },
+        {
+          "title": "Coding and decoding",
+          "mins": 14,
+          "notes": [
+            "Find the shift: compare each letter with its code.",
+            "Common patterns: +1/-1 shifts, reverse order, and opposite letters (A-Z, B-Y).",
+            "In word codes, find common words across sentences to isolate each code.",
+            "Write the alphabet with positions at the top of your rough sheet."
+          ]
+        },
+        {
+          "title": "Blood relations and directions",
+          "mins": 16,
+          "notes": [
+            "Draw a family tree: + for male, - for female, = for couples.",
+            "Start from the end of the sentence: 'my father's only son' is the speaker.",
+            "For directions, draw axes and track each turn.",
+            "Shadows: in the morning the shadow falls west; in the evening, east."
+          ]
+        },
+        {
+          "title": "Percentages, ratios and averages",
+          "mins": 20,
+          "notes": [
+            "x% of y equals y% of x.",
+            "A rise of a% then a fall of a% gives a net loss of a squared over 100 per cent.",
+            "Average = sum / count; adding a value changes the average by (new value - average) / new count.",
+            "Turn ratio problems into parts: 3:5 means 3 parts and 5 parts of 8."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay",
+      "name": "Essay and Comprehension",
+      "paper": "Paper II",
+      "practice": "english",
+      "color": "#5A3E7A",
+      "soft": "#E8E0F2",
+      "lectures": [
+        {
+          "title": "How Paper II is marked",
+          "mins": 12,
+          "notes": [
+            "Paper II carries 200 marks: essay, comprehension, précis, reports, arguments and grammar.",
+            "It is descriptive; English or Hindi can be chosen for the essay.",
+            "Marks reward structure, relevance and clear language over long answers.",
+            "Stay within word limits: going over is penalised."
+          ]
+        },
+        {
+          "title": "Writing the essay",
+          "mins": 22,
+          "notes": [
+            "Plan for five minutes: a thesis, three arguments, one counter-argument and a way forward.",
+            "Open with a fact, an incident or a quote, and state your stand in the first paragraph.",
+            "Give each paragraph one idea and one example from India's security or governance.",
+            "End with solutions, not slogans."
+          ]
+        },
+        {
+          "title": "Précis in five steps",
+          "mins": 16,
+          "notes": [
+            "Read twice; underline the central idea.",
+            "Write about one-third of the original length.",
+            "Use your own words; no examples, quotes or new opinions.",
+            "Give it a short title and count the words at the end."
+          ]
+        },
+        {
+          "title": "Arguments, reports and comprehension",
+          "mins": 18,
+          "notes": [
+            "For arguments, give points for and against in parallel, then a balanced view.",
+            "A report has a heading, date, place, the facts in order and the action taken.",
+            "In comprehension, read the questions before the passage.",
+            "Answer from the passage only, in complete sentences."
+          ]
+        }
+      ]
+    }
+  ],
+  "batches": [
+    {
+      "id": "genesis",
+      "code": "GEN",
+      "title": "Genesis Batch",
+      "blurb": "The complete CAPF AC 2027 batch: every Paper I subject, Paper II essay and comprehension, subject PDFs and weekly mocks.",
+      "instructor": "Vardi Faculty",
+      "price": 4999,
+      "mrp": 9999,
+      "rating": 4.9,
+      "learners": 6240,
+      "cover": ["#232C19", "#3B4A2A"],
+      "ink": "#E0B84E",
+      "featured": true,
+      "subjects": ["history", "polity", "geography", "economy", "science", "current", "reasoning", "essay"]
+    },
+    {
+      "id": "articulate",
+      "code": "ART",
+      "title": "Articulate Batch",
+      "blurb": "Paper II specialist batch: essay, précis, comprehension and arguments, with Polity, Economy and Current Affairs for content.",
+      "instructor": "Vardi Faculty",
+      "price": 2499,
+      "mrp": 4999,
+      "rating": 4.8,
+      "learners": 2980,
+      "cover": ["#1E3560", "#2D4C86"],
+      "ink": "#F6EDD3",
+      "subjects": ["essay", "current", "polity", "economy"]
+    },
+    {
+      "id": "free",
+      "code": "FREE",
+      "title": "Free Batch",
+      "blurb": "Start free: History, Polity and Reasoning foundations for CAPF AC, with full subject PDFs.",
+      "instructor": "Vardi Faculty",
+      "price": 0,
+      "rating": 4.7,
+      "learners": 18400,
+      "cover": ["#E5E9D7", "#CFD7B5"],
+      "ink": "#3B4A2A",
+      "subjects": ["history", "polity", "reasoning"]
+    },
+    {
+      "id": "free2",
+      "code": "FREE 2",
+      "title": "Free Batch 2",
+      "blurb": "Geography, General Science and Current Affairs foundations, free for every aspirant.",
+      "instructor": "Vardi Faculty",
+      "price": 0,
+      "rating": 4.6,
+      "learners": 12700,
+      "cover": ["#DDE3EF", "#C3CFE6"],
+      "ink": "#1E3560",
+      "subjects": ["geography", "science", "current"]
+    }
+  ]
+}

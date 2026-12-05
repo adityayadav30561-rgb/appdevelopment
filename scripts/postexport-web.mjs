@@ -33,3 +33,32 @@ html = html.replace(/<title>[^<]*<\/title>/, '<title>Vardi</title>');
 html = html.replace('</head>', `${head}</head>`);
 fs.writeFileSync(file, html);
 console.log('Added installable-app metadata to dist/index.html');
+
+// Service worker: list the built app files so the installed app opens offline. Chrome also needs
+// a worker with a fetch handler to install the link as a real app rather than a shortcut.
+const dist = path.resolve('dist');
+const walk = (dir) =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? walk(full) : [full];
+  });
+const files = walk(dist)
+  .map((full) => `/${path.relative(dist, full).split(path.sep).join('/')}`)
+  .filter((url) => url !== '/sw.js' && !url.endsWith('.map') && !url.endsWith('metadata.json'))
+  .filter((url) => !url.startsWith('/pdfs/'))
+  .filter((url) => !url.includes('/vector-icons/'));
+const precache = ['/', ...files].map((url) => encodeURI(url));
+const version = process.env.EXPO_PUBLIC_BUILD_TIME || String(Date.now());
+const swFile = path.join(dist, 'sw.js');
+const template = fs.readFileSync(swFile, 'utf8');
+if (!template.includes("'__VERSION__'") || !template.includes('const PRECACHE = [];')) {
+  console.error('dist/sw.js has no placeholders: run `expo export -p web` again before this script.');
+  process.exit(1);
+}
+fs.writeFileSync(
+  swFile,
+  template
+    .replace("const VERSION = '__VERSION__';", `const VERSION = ${JSON.stringify(version)};`)
+    .replace('const PRECACHE = [];', `const PRECACHE = ${JSON.stringify(precache)};`),
+);
+console.log(`Service worker precaches ${precache.length} files, version ${version}`);

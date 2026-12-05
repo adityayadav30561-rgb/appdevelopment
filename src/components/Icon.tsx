@@ -4,7 +4,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 export type IconName =
   | 'base' | 'academy' | 'duel' | 'ranks' | 'profile' | 'back' | 'close' | 'lock' | 'play' | 'check'
   | 'flame' | 'bolt' | 'clock' | 'star' | 'chevron' | 'users' | 'shield' | 'target' | 'x' | 'gear'
-  | 'trophy' | 'book' | 'share' | 'signal' | 'drill' | 'video' | 'mock' | 'plus' | 'medal';
+  | 'trophy' | 'book' | 'share' | 'signal' | 'drill' | 'video' | 'mock' | 'plus' | 'medal' | 'download' | 'pdf';
 
 const P: Record<IconName, string> = {
   base: 'M4 20V10.5l8-6 8 6V20M9.5 20v-5.5h5V20M3 20h18',
@@ -29,6 +29,8 @@ const P: Record<IconName, string> = {
   gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.4 2.6a7 7 0 0 0-2 1.2l-2.5-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.5-1a7 7 0 0 0 2 1.2L10 21h4l.4-2.6a7 7 0 0 0 2-1.2l2.5 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2Z',
   trophy: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z',
   book: 'M4 5.5c2.8-1 5.6-.8 8 .8 2.4-1.6 5.2-1.8 8-.8V19c-2.8-1-5.6-.8-8 .8-2.4-1.6-5.2-1.8-8-.8V5.5ZM12 6.3v13.5',
+  download: 'M12 3.5V15M7.5 10.5 12 15l4.5-4.5M5 19.5h14',
+  pdf: 'M6 3.5h8l4 4V20.5H6ZM14 3.5v4h4M9 12.5h6M9 16h6',
   share: 'M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5',
   signal: 'M4 18h.01M8 18v-4M12 18V10M16 18V6M20 18V3',
   drill: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.5 12.5l2.5 2.5 4.5-5',

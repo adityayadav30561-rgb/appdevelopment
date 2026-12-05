@@ -3,13 +3,14 @@ import { Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { C, F, R, shadow } from '@/theme';
 import { ASPIRANTS } from '@/data/content';
+import { FORCES, type ForceId } from '@/data/forces';
 import { fmt, rankForXp } from '@/data/ranks';
 import { useGame } from '@/store/game';
 import { Insignia } from '@/components/Insignia';
 import { Avatar, Rise, Screen, T, Tap } from '@/components/ui';
 import { Icon } from '@/components/Icon';
 
-type Row = { name: string; state: string; xp: number; week: number; me?: boolean };
+type Row = { name: string; state: string; xp: number; week: number; me?: boolean; force?: ForceId };
 
 function Podium({ rows, by }: { rows: Row[]; by: 'week' | 'xp' }) {
   const order = [rows[1], rows[0], rows[2]];
@@ -40,7 +41,7 @@ export default function Ranks() {
   const name = useGame((s) => s.name);
   const xp = useGame((s) => s.xp);
   const weekXp = useGame((s) => s.weekXp);
-  const rows: Row[] = [...ASPIRANTS, { name: name || 'You', state: 'You', xp, week: weekXp, me: true }].sort((a, b) => (by === 'week' ? b.week - a.week : b.xp - a.xp));
+  const rows: Row[] = [...ASPIRANTS.map((a, i) => ({ ...a, force: FORCES[(i * 3) % FORCES.length].id })), { name: name || 'You', state: 'You', xp, week: weekXp, me: true }].sort((a, b) => (by === 'week' ? b.week - a.week : b.xp - a.xp));
   const myPos = rows.findIndex((r) => r.me) + 1;
   const ahead = rows[myPos - 2];
   const gap = ahead ? (by === 'week' ? ahead.week - weekXp : ahead.xp - xp) : 0;
@@ -69,11 +70,11 @@ export default function Ranks() {
             <View key={r.name + i} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10, borderTopWidth: i ? 1 : 0, borderTopColor: C.line, backgroundColor: r.me ? C.brassSoft : undefined }}>
               <Text style={{ fontFamily: F.display, fontSize: 17, color: C.muted, width: 24 }}>{i + 4}</Text>
               <View style={{ width: 22, alignItems: 'center' }}>
-                <Insignia rank={rank.id} size={20} />
+                <Insignia rank={rank.id} size={20} force={r.force} />
               </View>
               <View style={{ flex: 1 }}>
                 <T v="title" style={{ fontSize: 15 }} numberOfLines={1}>{r.me ? `${r.name} (you)` : r.name}</T>
-                <T v="small" style={{ fontSize: 12 }}>{rank.abbr} · {r.state}</T>
+                <T v="small" style={{ fontSize: 12 }}>{rank.abbr}{r.force ? ` · ${r.force.toUpperCase()}` : ''} · {r.state}</T>
               </View>
               <Text style={{ fontFamily: F.display, fontSize: 18, color: C.ink, fontVariant: ['tabular-nums'] }}>{fmt(by === 'week' ? r.week : r.xp)}</Text>
             </View>

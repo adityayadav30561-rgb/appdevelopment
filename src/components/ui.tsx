@@ -96,8 +96,8 @@ export function Avatar({ name, size = 40, ring = C.brass, bg = C.olive }: { name
 }
 
 /** Large-title screen, the way iOS and Android settings-style pages read. */
-export function Screen({ title, kicker, children, right, back, scroll = true, bg = C.bg, contentStyle, ...sv }: ScrollViewProps & {
-  title?: string; kicker?: string; right?: React.ReactNode; back?: boolean; scroll?: boolean; bg?: string; contentStyle?: StyleProp<ViewStyle>;
+export function Screen({ title, kicker, children, right, back, scroll = true, bg = C.bg, contentStyle, scrollRef, ...sv }: ScrollViewProps & {
+  title?: string; kicker?: string; right?: React.ReactNode; back?: boolean; scroll?: boolean; bg?: string; contentStyle?: StyleProp<ViewStyle>; scrollRef?: React.Ref<ScrollView>;
 }) {
   const insets = useSafeAreaInsets();
   const header = (title || back) && (
@@ -125,7 +125,7 @@ export function Screen({ title, kicker, children, right, back, scroll = true, bg
     );
   return (
     <View style={{ flex: 1, backgroundColor: bg }}>
-      <ScrollView {...sv} contentContainerStyle={[{ paddingTop: insets.top, paddingBottom: insets.bottom + 110 }, contentStyle]} showsVerticalScrollIndicator={false}>
+      <ScrollView {...sv} ref={scrollRef} contentContainerStyle={[{ paddingTop: insets.top, paddingBottom: insets.bottom + 110 }, contentStyle]} showsVerticalScrollIndicator={false}>
         {header}
         {children}
       </ScrollView>

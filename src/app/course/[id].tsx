@@ -7,15 +7,9 @@ import { StatusBar } from 'expo-status-bar';
 import { C, F, R, shadow } from '@/theme';
 import { courseById, inr } from '@/data/content';
 import { useGame, XP } from '@/store/game';
-import { Icon, IconName } from '@/components/Icon';
+import { Icon } from '@/components/Icon';
 import { Avatar, Button, Chip, Progress, T, Tap } from '@/components/ui';
 import { Topo } from '@/components/game';
-
-const KIND: Record<string, { icon: IconName; label: string }> = {
-  video: { icon: 'video', label: 'Video lesson' },
-  drill: { icon: 'drill', label: '10-question drill' },
-  mock: { icon: 'mock', label: 'Timed mock test' },
-};
 
 export default function CourseDetail() {
   const insets = useSafeAreaInsets();
@@ -44,7 +38,7 @@ export default function CourseDetail() {
             <Avatar name={c.instructor.replace(/^(Maj\.|Insp\.|Dr\.)\s*(\(Retd\.\))?\s*/, '')} size={34} bg={C.oliveDeep} />
             <View style={{ flex: 1 }}>
               <Text style={{ fontFamily: F.body, fontSize: 14, fontWeight: '700', color: c.price ? C.white : C.ink }}>{c.instructor}</Text>
-              <Text style={{ fontFamily: F.body, fontSize: 12, color: c.price ? 'rgba(255,255,255,0.7)' : C.muted }}>★ {c.rating} · {c.learners.toLocaleString('en-IN')} learners · {c.lessons.length} lessons</Text>
+              <Text style={{ fontFamily: F.body, fontSize: 12, color: c.price ? 'rgba(255,255,255,0.7)' : C.muted }}>★ {c.rating} · {c.learners.toLocaleString('en-IN')} learners · {c.subjects.length} subjects</Text>
             </View>
           </View>
         </LinearGradient>
@@ -54,28 +48,39 @@ export default function CourseDetail() {
             <Icon name="medal" size={22} color={C.brass} />
           </View>
           <View style={{ flex: 1 }}>
-            <T v="label" style={{ color: C.brass }}>Finish the course</T>
+            <T v="label" style={{ color: C.brass }}>Finish the batch</T>
             <T v="title" style={{ fontSize: 14 }}>Scholar medal and +{XP.course} XP</T>
           </View>
           {unlocked && <Text style={{ fontFamily: F.display, fontSize: 18, color: C.olive }}>{count}/{c.lessons.length}</Text>}
         </View>
         {unlocked && count > 0 && <Progress pct={count / c.lessons.length} color={C.olive} style={{ marginHorizontal: 20, marginTop: 12 }} />}
 
-        <View style={{ marginHorizontal: 20, marginTop: 18, backgroundColor: C.surface, borderRadius: R.lg, overflow: 'hidden', ...shadow(1) }}>
-          {c.lessons.map((l, i) => {
-            const open = unlocked || l.preview;
-            const isDone = done.includes(l.id);
+        <View style={{ marginHorizontal: 20, marginTop: 22, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
+          <T v="h2">Subjects</T>
+          <T v="small">{c.subjects.length} subjects · {c.lessons.length} videos</T>
+        </View>
+        <View style={{ marginHorizontal: 20, marginTop: 10, gap: 10 }}>
+          {c.subjects.map((s) => {
+            const n = s.lessons.filter((l) => done.includes(l.id)).length;
             return (
-              <Tap key={l.id} onPress={() => (open ? router.push({ pathname: '/lesson/[id]', params: { id: l.id, course: c.id } }) : router.push(`/checkout/${c.id}`))} scale={0.99}
-                style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
-                <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: isDone ? C.green : open ? C.oliveSoft : C.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name={isDone ? 'check' : open ? KIND[l.kind].icon : 'lock'} size={18} color={isDone ? C.white : open ? C.olive : C.faint} strokeWidth={2.2} />
+              <Tap key={s.id} onPress={() => router.push(`/subject/${c.id}_${s.id}`)} scale={0.98}
+                style={[{ backgroundColor: C.surface, borderRadius: R.lg, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 14 }, shadow(1)]}>
+                <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: s.soft, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ fontFamily: F.display, fontSize: 22, color: s.color }}>{s.name.slice(0, 2).toUpperCase()}</Text>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <T v="title" style={{ fontSize: 15, color: open ? C.ink : C.muted }}>{String(i + 1).padStart(2, '0')} · {l.title}</T>
-                  <T v="small" style={{ fontSize: 12 }}>{KIND[l.kind].label} · {l.mins} min</T>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <T v="label" style={{ fontSize: 10, color: s.color }}>{s.paper}</T>
+                  <T v="title" numberOfLines={1}>{s.name}</T>
+                  {unlocked && n > 0 ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 3 }}>
+                      <Progress pct={n / s.lessons.length} height={5} color={s.color} style={{ flex: 1 }} />
+                      <T v="small" style={{ fontSize: 12 }}>{n}/{s.lessons.length}</T>
+                    </View>
+                  ) : (
+                    <T v="small" style={{ fontSize: 12 }}>{s.lessons.length} videos · {s.pdfs.length} PDFs</T>
+                  )}
                 </View>
-                {l.preview && !unlocked ? <Chip label="Free preview" bg={C.greenSoft} color={C.green} /> : <Icon name="chevron" size={18} color={C.faint} />}
+                {unlocked ? <Icon name="chevron" size={18} color={C.faint} /> : <Chip label="1 free video" bg={C.greenSoft} color={C.green} />}
               </Tap>
             );
           })}
@@ -84,7 +89,7 @@ export default function CourseDetail() {
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.surface, borderTopWidth: 1, borderTopColor: C.line, paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 12, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         {unlocked ? (
-          <Button label={count ? 'Continue' : 'Start course'} icon="play" style={{ flex: 1 }} onPress={() => router.push({ pathname: '/lesson/[id]', params: { id: nextLesson.id, course: c.id } })} />
+          <Button label={count ? 'Continue learning' : 'Start course'} icon="play" style={{ flex: 1 }} onPress={() => router.push(`/lesson/${nextLesson.id}`)} />
         ) : (
           <>
             <View>
@@ -94,7 +99,7 @@ export default function CourseDetail() {
               </View>
               <T v="small" style={{ fontSize: 12 }}>One-time · lifetime access</T>
             </View>
-            <Button label="Unlock course" kind="brass" icon="lock" style={{ flex: 1 }} onPress={() => router.push(`/checkout/${c.id}`)} />
+            <Button label="Unlock batch" kind="brass" icon="lock" style={{ flex: 1 }} onPress={() => router.push(`/checkout/${c.id}`)} />
           </>
         )}
       </View>

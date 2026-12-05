@@ -1,6 +1,29 @@
 import type { TopicId } from './questions';
 
-export type Lesson = { id: string; title: string; kind: 'video' | 'drill' | 'mock'; mins: number; preview?: boolean };
+import syllabus from './syllabus.json';
+import pdfPages from './pdfPages.json';
+
+export type Pdf = { name: string; title: string; pages: number; url: string };
+export type Lesson = {
+  id: string; // `${course}_${subject}_${n}` (no dots: they read as file names in web URLs)
+  title: string;
+  mins: number;
+  preview?: boolean; // free to watch before buying
+  subject: string;
+  n: number; // 1-based lecture number within the subject
+  notes: string[];
+  pdf: Pdf;
+};
+export type Subject = {
+  id: string;
+  name: string;
+  paper: string;
+  practice: TopicId;
+  color: string;
+  soft: string;
+  lessons: Lesson[];
+  pdfs: Pdf[]; // complete-subject PDFs, not tied to a video
+};
 export type Course = {
   id: string;
   code: string;
@@ -12,98 +35,52 @@ export type Course = {
   mrp?: number;
   rating: number;
   learners: number;
-  topic: TopicId;
   cover: [string, string]; // gradient
   ink: string;
-  lessons: Lesson[];
   featured?: boolean;
+  subjects: Subject[];
+  lessons: Lesson[]; // every video in subject order
 };
 
-const L = (id: string, title: string, kind: Lesson['kind'], mins: number, preview?: boolean): Lesson => ({ id, title, kind, mins, preview });
+const pages = pdfPages as Record<string, number>;
+const pdf = (name: string, title: string): Pdf => ({ name, title, pages: pages[name] ?? 1, url: `/pdfs/${name}.pdf` });
 
-/** Sample catalogue for the demo. Titles, prices and instructors are placeholders. */
-export const COURSES: Course[] = [
-  {
-    id: 'ac-paper2', code: 'P2', exam: 'CAPF Assistant Commandant', title: 'Paper II Mastery',
-    blurb: 'Essay, précis and comprehension for UPSC CAPF (AC) Paper II, with a mock every week.',
-    instructor: 'Maj. (Retd.) A. Verma', price: 1499, mrp: 2999, rating: 4.8, learners: 3120, topic: 'english',
-    cover: ['#232C19', '#3B4A2A'], ink: '#E0B84E', featured: true,
-    lessons: [
-      L('p2-1', 'How Paper II is marked', 'video', 12, true),
-      L('p2-2', 'Structuring a 300-word essay', 'video', 18),
-      L('p2-3', 'Essay drill: internal security', 'drill', 10),
-      L('p2-4', 'Précis in five steps', 'video', 15),
-      L('p2-5', 'Comprehension under time', 'drill', 12),
-      L('p2-6', 'Full Paper II mock', 'mock', 45),
-    ],
-  },
-  {
-    id: 'reasoning', code: 'RD', exam: 'All CAPF exams', title: 'Reasoning Drills',
-    blurb: 'Coding-decoding, series, blood relations and directions. Short lessons, then drills.',
-    instructor: 'Vardi Faculty', price: 0, rating: 4.7, learners: 18400, topic: 'reasoning',
-    cover: ['#E5E9D7', '#CFD7B5'], ink: '#3B4A2A',
-    lessons: [
-      L('rd-1', 'Coding and decoding', 'video', 9, true),
-      L('rd-2', 'Number and letter series', 'video', 11, true),
-      L('rd-3', 'Series drill', 'drill', 8, true),
-      L('rd-4', 'Blood relations', 'video', 10, true),
-      L('rd-5', 'Directions and distance', 'video', 9, true),
-      L('rd-6', 'Mixed reasoning drill', 'drill', 10, true),
-    ],
-  },
-  {
-    id: 'gd-complete', code: 'GD', exam: 'SSC GD Constable', title: 'GD Constable Complete Prep',
-    blurb: 'Reasoning, GK, Maths and Hindi/English, mapped to the latest SSC GD pattern.',
-    instructor: 'Insp. (Retd.) R. Sharma', price: 799, mrp: 1599, rating: 4.6, learners: 9050, topic: 'quant',
-    cover: ['#1E3560', '#2D4C86'], ink: '#F6EDD3',
-    lessons: [
-      L('gd-1', 'Exam pattern and plan', 'video', 8, true),
-      L('gd-2', 'Number system basics', 'video', 16),
-      L('gd-3', 'Percentages and averages', 'video', 14),
-      L('gd-4', 'Maths drill', 'drill', 10),
-      L('gd-5', 'Static GK capsule', 'video', 20),
-      L('gd-6', 'Full-length GD mock', 'mock', 60),
-    ],
-  },
-  {
-    id: 'ga-daily', code: 'GA', exam: 'All CAPF exams', title: 'General Awareness Daily',
-    blurb: 'Current affairs, polity and defence news in ten-minute daily capsules.',
-    instructor: 'Vardi Faculty', price: 0, rating: 4.5, learners: 12700, topic: 'gk',
-    cover: ['#DDE3EF', '#C3CFE6'], ink: '#1E3560',
-    lessons: [
-      L('ga-1', 'Know your forces: CAPF at a glance', 'video', 10, true),
-      L('ga-2', 'Constitution basics', 'video', 12, true),
-      L('ga-3', 'Polity drill', 'drill', 8, true),
-      L('ga-4', 'Gallantry awards', 'video', 7, true),
-    ],
-  },
-  {
-    id: 'ac-paper1', code: 'P1', exam: 'CAPF Assistant Commandant', title: 'Paper I: General Ability',
-    blurb: 'History, polity, economy, science and current events for Paper I.',
-    instructor: 'Dr. S. Iyer', price: 1299, mrp: 2499, rating: 4.7, learners: 4410, topic: 'gk',
-    cover: ['#7E2A21', '#B3362B'], ink: '#F6EDD3',
-    lessons: [
-      L('p1-1', 'Reading the syllabus', 'video', 10, true),
-      L('p1-2', 'Modern Indian history', 'video', 22),
-      L('p1-3', 'Polity: rights and duties', 'video', 18),
-      L('p1-4', 'Paper I drill', 'drill', 12),
-      L('p1-5', 'Full Paper I mock', 'mock', 60),
-    ],
-  },
-  {
-    id: 'pet', code: 'PT', exam: 'PET / PST', title: 'Physical Efficiency Test Plan',
-    blurb: 'A twelve-week running plan with height, chest and race standards for every force.',
-    instructor: 'Vardi Faculty', price: 0, rating: 4.6, learners: 7600, topic: 'reasoning',
-    cover: ['#F6EDD3', '#EAD8A6'], ink: '#7A5408',
-    lessons: [
-      L('pt-1', 'Standards by force', 'video', 9, true),
-      L('pt-2', 'Week 1 to 4: base building', 'video', 12, true),
-      L('pt-3', 'Week 5 to 8: speed work', 'video', 12, true),
-    ],
-  },
-];
+/** The CAPF AC batches. Built from syllabus.json, which also feeds scripts/make-pdfs.py. */
+export const COURSES: Course[] = syllabus.batches.map((b) => {
+  const subjects: Subject[] = b.subjects.map((sid) => {
+    const s = syllabus.subjects.find((x) => x.id === sid)!;
+    return {
+      id: s.id, name: s.name, paper: s.paper, practice: s.practice as TopicId, color: s.color, soft: s.soft,
+      lessons: s.lectures.map((l, i) => ({
+        id: `${b.id}_${s.id}_${i + 1}`, title: l.title, mins: l.mins, preview: b.price === 0 || i === 0,
+        subject: s.id, n: i + 1, notes: l.notes, pdf: pdf(`${s.id}-${i + 1}`, `${l.title}: lecture notes`),
+      })),
+      pdfs: [pdf(`${s.id}-notes`, `${s.name}: complete notes`), pdf(`${s.id}-revision`, `${s.name}: revision sheet`)],
+    };
+  });
+  return {
+    id: b.id, code: b.code, exam: 'CAPF Assistant Commandant', title: b.title, blurb: b.blurb, instructor: b.instructor,
+    price: b.price, mrp: (b as { mrp?: number }).mrp, rating: b.rating, learners: b.learners,
+    cover: b.cover as [string, string], ink: b.ink, featured: (b as { featured?: boolean }).featured,
+    subjects, lessons: subjects.flatMap((s) => s.lessons),
+  };
+});
 
 export const courseById = (id: string) => COURSES.find((c) => c.id === id);
+/** A subject inside a batch, addressed as `${course}_${subject}`. */
+export const subjectByKey = (key: string) => {
+  const [cid, sid] = key.split('_');
+  const c = courseById(cid);
+  const s = c && subjectOf(c, sid);
+  return c && s ? { course: c, subject: s } : undefined;
+};
+export const subjectOf = (c: Course, id: string) => c.subjects.find((s) => s.id === id);
+export const lessonById = (id: string) => {
+  const [cid] = id.split('_');
+  const c = courseById(cid);
+  const l = c?.lessons.find((x) => x.id === id);
+  return c && l ? { course: c, lesson: l, subject: subjectOf(c, l.subject)! } : undefined;
+};
 export const inr = (n: number) => (n === 0 ? 'Free' : `₹${n.toLocaleString('en-IN')}`);
 
 export type MedalShape = 'disc' | 'star' | 'cross' | 'shield';
@@ -160,4 +137,3 @@ export const ASPIRANTS: { name: string; state: string; xp: number; week: number 
   { name: 'Rahul Verma', state: 'Chhattisgarh', xp: 540, week: 180 },
 ];
 
-export const EXAMS = ['CAPF AC (UPSC)', 'SSC GD Constable', 'SSC CPO (SI)', 'BSF / CRPF Head Constable', 'Not sure yet'];

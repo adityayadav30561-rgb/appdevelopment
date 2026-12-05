@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { RankId, rankForXp } from '@/data/ranks';
 import { COURSES } from '@/data/content';
+import type { ForceId } from '@/data/forces';
 
 export const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -32,7 +33,9 @@ export const XP = { correct: 5, win: 40, draw: 15, speedMax: 15, lesson: 20, cou
 type State = {
   enlisted: boolean;
   name: string;
-  exam: string;
+  email: string;
+  force: ForceId;
+  tourDone: boolean;
   xp: number;
   weekXp: number;
   rating: number;
@@ -51,7 +54,9 @@ type State = {
 };
 
 type Actions = {
-  enlist: (name: string, exam: string, demo: boolean) => void;
+  enlist: (p: { name: string; email: string; force: ForceId; demo: boolean }) => void;
+  setForce: (f: ForceId) => void;
+  setTourDone: (done: boolean) => void;
   gainXp: (n: number) => void;
   markActive: () => void;
   checkStreak: () => void;
@@ -72,7 +77,9 @@ type Actions = {
 const fresh: State = {
   enlisted: false,
   name: '',
-  exam: '',
+  email: '',
+  force: 'bsf',
+  tourDone: false,
   xp: 0,
   weekXp: 0,
   rating: 1000,
@@ -100,7 +107,7 @@ const demoSeed = (): Partial<State> => ({
   correct: 118,
   streak: { count: 6, best: 9, last: daysAgo(1), shields: 1 },
   medals: { first: daysAgo(12), bolt: daysAgo(5) },
-  done: ['rd-1', 'rd-2', 'ga-1'],
+  done: ['free_history_1', 'free_history_2', 'free_polity_1'],
   history: [
     { at: Date.now() - 86400000, opp: 'Akash Thakur', oppRank: 'hc', me: 7, them: 5, outcome: 'win', xp: 82, online: true },
     { at: Date.now() - 2 * 86400000, opp: 'Kavya Reddy', oppRank: 'asi', me: 6, them: 8, outcome: 'loss', xp: 30, online: true },
@@ -143,7 +150,10 @@ export const useGame = create<State & Actions>()(
 
       return {
         ...fresh,
-        enlist: (name, exam, demo) => set({ ...fresh, ...(demo ? demoSeed() : {}), enlisted: true, name: name.trim(), exam, orders: { day: dayKey(), progress: {}, claimed: [] } }),
+        enlist: ({ name, email, force, demo }) =>
+          set({ ...fresh, ...(demo ? demoSeed() : {}), enlisted: true, name: name.trim(), email, force, orders: { day: dayKey(), progress: {}, claimed: [] } }),
+        setForce: (force) => set({ force }),
+        setTourDone: (tourDone) => set({ tourDone }),
         gainXp,
         markActive,
         checkStreak: () => {
@@ -221,7 +231,7 @@ export const useGame = create<State & Actions>()(
       };
     },
     {
-      name: 'vardi-game-v1',
+      name: 'vardi-game-v2',
       storage: createJSONStorage(() => AsyncStorage),
     },
   ),

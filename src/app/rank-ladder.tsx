@@ -13,7 +13,7 @@ export default function RankLadder() {
   return (
     <Screen title="Rank ladder" kicker="13 ranks · CAPF pattern" back>
       <T v="body" style={{ paddingHorizontal: 20, marginTop: 4 }}>
-        Chevrons for other ranks, stars over the red-and-navy strip for subordinate officers, and a crest, sword and baton for senior officers. Rank is earned, never bought.
+        The CAPF pattern: red chevrons on the sleeve up to Head Constable, stars over the red-and-blue strip for subordinate officers, then stars, the State Emblem, and the crossed sword and baton for gazetted officers. Rank is earned, never bought.
       </T>
 
       <View style={{ paddingHorizontal: 20, marginTop: 16 }}>

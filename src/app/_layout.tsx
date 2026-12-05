@@ -12,8 +12,11 @@ import { Stack } from 'expo-router/js-stack';
 import { CardStyleInterpolators, TransitionPresets } from 'expo-router/js-stack';
 import { C } from '@/theme';
 import { GlobalOverlays } from '@/components/GlobalOverlays';
+import { registerServiceWorker } from '@/platform/serviceWorker';
+import { TourOverlay } from '@/components/Tour';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+registerServiceWorker();
 
 /**
  * One JavaScript stack for every platform, so the web link gets the same
@@ -43,7 +46,10 @@ export default function RootLayout() {
                 gestureEnabled: true,
                 gestureResponseDistance: 60,
                 cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS,
-                cardStyle: { backgroundColor: C.bg },
+                // flex: 1 keeps every page its own scroller. Without it, the stack lets a full-screen
+                // phone page grow to its content and expects the browser to scroll, which the
+                // fixed app shell (scripts/postexport-web.mjs) does not do.
+                cardStyle: { backgroundColor: C.bg, flex: 1, overflow: 'hidden' },
                 animation: 'slide_from_right',
               }}
             >
@@ -55,9 +61,11 @@ export default function RootLayout() {
               <Stack.Screen name="duel/result" options={{ ...fade, gestureEnabled: false }} />
               <Stack.Screen name="promotion" options={{ ...modal, gestureEnabled: false }} />
               <Stack.Screen name="checkout/[id]" options={modal} />
+              <Stack.Screen name="force" options={modal} />
               <Stack.Screen name="practice/[topic]" options={{ gestureEnabled: false }} />
             </Stack>
             <GlobalOverlays />
+            <TourOverlay />
           </View>
         </View>
       </SafeAreaProvider>

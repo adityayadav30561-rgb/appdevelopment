@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 import { RANKS } from '@/data/ranks';
+import { FORCES } from '@/data/forces';
 import { MEDALS } from '@/data/content';
 import { Insignia } from '@/components/Insignia';
 import { Medal, RibbonBar } from '@/components/Medal';
@@ -17,6 +18,16 @@ export default function DesignKit() {
             <View key={r.id} style={{ alignItems: 'center', width: '25%', paddingVertical: 8 }}>
               <Insignia rank={r.id} size={58} />
               <Text style={[type.small, { color: C.ink, fontWeight: '700' }]}>{r.abbr}</Text>
+            </View>
+          ))}
+        </View>
+      </Section>
+      <Section title="Five forces">
+        <View style={{ flexDirection: 'row', justifyContent: 'space-around', paddingHorizontal: 14 }}>
+          {FORCES.map((f) => (
+            <View key={f.id} style={{ alignItems: 'center' }}>
+              <Insignia rank="comdt" size={52} force={f.id} />
+              <Text style={[type.small, { color: C.ink, fontWeight: '700' }]}>{f.abbr}</Text>
             </View>
           ))}
         </View>

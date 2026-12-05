@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -9,6 +9,7 @@ import { rankForXp } from '@/data/ranks';
 import { Icon, IconName } from '@/components/Icon';
 import { Avatar, Chip, Rise, Screen, Section, T, Tap } from '@/components/ui';
 import { CourseRow, DuelRow, Orders, RankCard, StreakPill, Topo } from '@/components/game';
+import { TourTarget, useTour, useTourScroller } from '@/components/Tour';
 
 function ModeTile({ icon, title, sub, onPress, tint, ink, locked }: { icon: IconName; title: string; sub: string; onPress: () => void; tint: string; ink: string; locked?: boolean }) {
   return (
@@ -24,18 +25,53 @@ function ModeTile({ icon, title, sub, onPress, tint, ink, locked }: { icon: Icon
   );
 }
 
+/** Greeting by the phone's clock, refreshed every minute while the screen is open. */
+function greetingFor(h: number) {
+  if (h < 4) return 'Burning the midnight oil';
+  if (h < 12) return 'Good morning';
+  if (h < 17) return 'Good afternoon';
+  if (h < 22) return 'Good evening';
+  return 'Late study tonight';
+}
+
+function useHour() {
+  const [hour, setHour] = useState(() => new Date().getHours());
+  useEffect(() => {
+    const t = setInterval(() => setHour(new Date().getHours()), 60_000);
+    const onFocus = () => setHour(new Date().getHours());
+    if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('focus', onFocus);
+    return () => {
+      clearInterval(t);
+      if (typeof window !== 'undefined' && window.removeEventListener) window.removeEventListener('focus', onFocus);
+    };
+  }, []);
+  return hour;
+}
+
 export default function Base() {
   const name = useGame((s) => s.name);
   const xp = useGame((s) => s.xp);
   const history = useGame((s) => s.history);
   const done = useGame((s) => s.done);
   const rank = rankForXp(xp);
-  const hour = new Date().getHours();
-  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const continueCourse = COURSES.find((c) => c.lessons.some((l) => done.includes(l.id)) && !c.lessons.every((l) => done.includes(l.id))) ?? COURSES[1];
+  const greet = greetingFor(useHour());
+  const tourDone = useGame((s) => s.tourDone);
+  const streakLost = useGame((s) => s.streakLost);
+  const pending = useGame((s) => s.pendingPromotion);
+  const scroller = useTourScroller();
+
+  // First visit: walk through the app once the screen has settled.
+  useEffect(() => {
+    if (tourDone || streakLost || pending) return;
+    const t = setTimeout(() => {
+      if (useTour.getState().step === null) useTour.getState().start();
+    }, 900);
+    return () => clearTimeout(t);
+  }, [tourDone, streakLost, pending]);
+  const continueCourse = COURSES.find((c) => c.lessons.some((l) => done.includes(l.id)) && !c.lessons.every((l) => done.includes(l.id))) ?? COURSES.find((c) => c.id === 'free')!;
 
   return (
-    <Screen>
+    <Screen scrollRef={scroller.ref} onScroll={scroller.onScroll} scrollEventThrottle={32}>
       <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 10, gap: 12 }}>
         <Tap onPress={() => router.push('/profile')}>
           <Avatar name={name} size={46} />
@@ -44,14 +80,15 @@ export default function Base() {
           <T v="small">{greet}, Jai Hind</T>
           <Text style={{ fontFamily: F.display, fontSize: 24, color: C.ink, textTransform: 'uppercase' }} numberOfLines={1}>{rank.title} {name.split(' ')[0]}</Text>
         </View>
-        <StreakPill />
+        <TourTarget id="streak"><StreakPill /></TourTarget>
       </View>
 
       <Rise delay={40} style={{ paddingHorizontal: 20, marginTop: 16 }}>
-        <RankCard />
+        <TourTarget id="rank"><RankCard /></TourTarget>
       </Rise>
 
       <Rise delay={120} style={{ paddingHorizontal: 20, marginTop: 14 }}>
+        <TourTarget id="duel">
         <Tap onPress={() => router.push({ pathname: '/duel/matchmaking', params: { mode: 'quick' } })} haptics="press" scale={0.98} style={[{ borderRadius: R.xl, overflow: 'hidden' }, shadow(2)]}>
           <LinearGradient colors={['#2A2017', '#3A1E19']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18 }}>
             <Topo color="#E0B84E" opacity={0.09} />
@@ -71,20 +108,23 @@ export default function Base() {
             </View>
           </LinearGradient>
         </Tap>
+        </TourTarget>
       </Rise>
 
-      <Rise delay={180} style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 20, marginTop: 12 }}>
+      <Rise delay={180} style={{ paddingHorizontal: 20, marginTop: 12 }}>
+        <TourTarget id="modes" style={{ flexDirection: 'row', gap: 10 }}>
         <ModeTile icon="target" title="Practice" sub="Solo drills" tint={C.oliveSoft} ink={C.olive} onPress={() => router.push('/practice')} />
         <ModeTile icon="users" title="Challenge" sub="Friend by code" tint={C.navySoft} ink={C.navy} onPress={() => router.push('/duel')} />
         <ModeTile icon="ranks" title="Ranked" sub={rank.n >= 6 ? 'Rated duels' : 'At Inspector'} tint={C.brassSoft} ink="#7A5408" locked={rank.n < 6} onPress={() => router.push(rank.n >= 6 ? { pathname: '/duel/matchmaking', params: { mode: 'quick' } } : '/rank-ladder')} />
+        </TourTarget>
       </Rise>
 
       <Section title="Today's orders">
-        <Orders />
+        <TourTarget id="orders"><Orders /></TourTarget>
       </Section>
 
       <Section title="Continue learning" action="Academy" onAction={() => router.push('/academy')}>
-        <CourseRow c={continueCourse} />
+        <TourTarget id="learn"><CourseRow c={continueCourse} /></TourTarget>
       </Section>
 
       {history.length > 0 && (

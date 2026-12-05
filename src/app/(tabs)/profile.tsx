@@ -6,6 +6,7 @@ import { C, F, R, shadow } from '@/theme';
 import { accuracy, useGame, winRate } from '@/store/game';
 import { fmt, nextRank, rankForXp, RANKS } from '@/data/ranks';
 import { MEDALS } from '@/data/content';
+import { forceById } from '@/data/forces';
 import { Insignia } from '@/components/Insignia';
 import { RibbonBar } from '@/components/Medal';
 import { Icon } from '@/components/Icon';
@@ -20,7 +21,7 @@ export default function Profile() {
   const serviceNo = `VRD-${(g.name.length * 7919 + 4021).toString().padStart(6, '0').slice(-6)}`;
 
   return (
-    <Screen title="Service book" kicker={g.exam || 'Aspirant'}>
+    <Screen title="Service book" kicker={`CAPF AC aspirant · ${forceById(g.force).abbr}`}>
       <View style={[{ marginHorizontal: 20, marginTop: 8, borderRadius: R.xl, overflow: 'hidden' }, shadow(2)]}>
         <LinearGradient colors={['#EFE6CC', '#E2D5AE']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 18, flexDirection: 'row', gap: 16 }}>
           <Topo color="#7A5408" opacity={0.1} />
@@ -84,9 +85,11 @@ export default function Profile() {
       <Section title="Settings">
         <View style={[{ marginHorizontal: 20, backgroundColor: C.surface, borderRadius: R.lg, overflow: 'hidden' }, shadow(1)]}>
           {[
+            { icon: 'shield' as const, label: 'Force', sub: forceById(g.force).name, go: () => router.push('/force') },
             { icon: 'flame' as const, label: 'Streak & shields', sub: `${g.streak.count}-day streak · ${g.streak.shields} shield`, go: () => router.push('/streak') },
-            { icon: 'book' as const, label: 'My courses', sub: `${g.owned.length} purchased`, go: () => router.push('/academy') },
+            { icon: 'book' as const, label: 'My batches', sub: `${g.owned.length} purchased`, go: () => router.push('/academy') },
             { icon: 'target' as const, label: 'Practice', sub: 'Solo drills by topic', go: () => router.push('/practice') },
+            { icon: 'signal' as const, label: 'App tour', sub: 'Walk through Vardi again', go: () => { g.setTourDone(false); router.navigate('/(tabs)'); } },
           ].map((r, i) => (
             <Tap key={r.label} onPress={r.go} scale={0.99} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderTopWidth: i ? 1 : 0, borderTopColor: C.line }}>
               <View style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: C.oliveSoft, alignItems: 'center', justifyContent: 'center' }}>

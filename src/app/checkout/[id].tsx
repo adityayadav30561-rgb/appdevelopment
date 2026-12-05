@@ -54,7 +54,7 @@ export default function Checkout() {
           </View>
           <T v="h1" style={{ textAlign: 'center' }}>{c.title}</T>
           <T v="body" style={{ textAlign: 'center' }}>Every lesson, drill and mock is now open. Lifetime access.</T>
-          <Button label="Start learning" icon="play" style={{ alignSelf: 'stretch', marginTop: 16 }} onPress={() => router.replace({ pathname: '/lesson/[id]', params: { id: c.lessons[0].id, course: c.id } })} />
+          <Button label="Start learning" icon="play" style={{ alignSelf: 'stretch', marginTop: 16 }} onPress={() => router.replace(`/course/${c.id}`)} />
         </Rise>
       ) : (
         <>
@@ -63,7 +63,7 @@ export default function Checkout() {
             <View style={{ flex: 1 }}>
               <T v="label" style={{ fontSize: 10 }}>{c.exam}</T>
               <T v="title">{c.title}</T>
-              <T v="small" style={{ fontSize: 12 }}>{c.lessons.length} lessons · lifetime access</T>
+              <T v="small" style={{ fontSize: 12 }}>{c.subjects.length} subjects · {c.lessons.length} videos · PDFs</T>
             </View>
           </View>
 
