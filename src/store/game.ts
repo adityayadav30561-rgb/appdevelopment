@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { RankId, rankForXp } from '@/data/ranks';
 import { COURSES } from '@/data/content';
 import type { ForceId } from '@/data/forces';
+import type { Attempt } from '@/data/tests';
 
 export const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -28,7 +29,7 @@ export const ORDERS = [
 ] as const;
 export type OrderId = (typeof ORDERS)[number]['id'];
 
-export const XP = { correct: 5, win: 40, draw: 15, speedMax: 15, lesson: 20, course: 300 };
+export const XP = { correct: 5, win: 40, draw: 15, speedMax: 15, lesson: 20, course: 300, test: 30 };
 
 type State = {
   enlisted: boolean;
@@ -49,6 +50,7 @@ type State = {
   done: string[];
   orders: { day: string; progress: Partial<Record<OrderId, number>>; claimed: OrderId[] };
   history: DuelRecord[];
+  tests: Record<string, Attempt[]>; // newest first
   pendingPromotion: RankId | null;
   newMedals: string[];
 };
@@ -66,6 +68,7 @@ type Actions = {
   recordDuel: (r: Omit<DuelRecord, 'at' | 'xp'> & { speedBonus: number }) => number;
   completeLesson: (courseId: string, lessonId: string) => void;
   purchase: (courseId: string) => void;
+  recordTest: (testId: string, a: Attempt) => number;
   claimOrder: (id: OrderId) => void;
   dismissPromotion: () => void;
   shiftMedal: () => void;
@@ -93,6 +96,7 @@ const fresh: State = {
   done: [],
   orders: { day: dayKey(), progress: {}, claimed: [] },
   history: [],
+  tests: {},
   pendingPromotion: null,
   newMedals: [],
 };
@@ -211,6 +215,20 @@ export const useGame = create<State & Actions>()(
             grant('scholar');
             gainXp(XP.course);
           }
+        },
+        recordTest: (testId, a) => {
+          const first = !get().tests[testId]?.length;
+          set((s) => ({
+            tests: { ...s.tests, [testId]: [a, ...(s.tests[testId] ?? [])].slice(0, 10) },
+            answered: s.answered + a.correct + a.wrong,
+            correct: s.correct + a.correct,
+          }));
+          if (a.correct) bump('correct20', a.correct);
+          markActive();
+          // XP on the first attempt only, so retakes can't farm it.
+          const xp = first ? a.correct * XP.correct + XP.test : 0;
+          if (xp) gainXp(xp);
+          return xp;
         },
         purchase: (courseId) => set((s) => ({ owned: s.owned.includes(courseId) ? s.owned : [...s.owned, courseId] })),
         claimOrder: (id) => {

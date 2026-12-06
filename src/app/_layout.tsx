@@ -64,6 +64,7 @@ export default function RootLayout() {
               <Stack.Screen name="promotion" options={{ ...modal, gestureEnabled: false }} />
               <Stack.Screen name="checkout/[id]" options={modal} />
               <Stack.Screen name="force" options={modal} />
+              <Stack.Screen name="exam/[id]" options={{ ...fade, gestureEnabled: false }} />
               <Stack.Screen name="practice/[topic]" options={{ gestureEnabled: false }} />
             </Stack>
             <GlobalOverlays />

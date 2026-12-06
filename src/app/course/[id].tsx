@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { C, F, R, shadow } from '@/theme';
 import { courseById, inr } from '@/data/content';
+import { TESTS } from '@/data/tests';
 import { useGame, XP } from '@/store/game';
 import { Icon } from '@/components/Icon';
 import { Avatar, Button, Chip, Progress, T, Tap } from '@/components/ui';
@@ -54,6 +55,23 @@ export default function CourseDetail() {
           {unlocked && <Text style={{ fontFamily: F.display, fontSize: 18, color: C.olive }}>{count}/{c.lessons.length}</Text>}
         </View>
         {unlocked && count > 0 && <Progress pct={count / c.lessons.length} color={C.olive} style={{ marginHorizontal: 20, marginTop: 12 }} />}
+
+        {c.tests && (
+          <Tap onPress={() => router.push(`/tests/${c.id}`)} scale={0.98} style={[{ marginHorizontal: 20, marginTop: 14, borderRadius: R.lg, overflow: 'hidden' }, shadow(2)]}>
+            <LinearGradient colors={[C.navy, '#2D4C86']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
+              <Topo color="#F6EDD3" opacity={0.1} />
+              <View style={{ width: 48, height: 48, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.12)', alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name="mock" size={24} color={C.brassBright} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <T v="label" style={{ color: C.brassBright }}>Test series</T>
+                <Text style={{ fontFamily: F.display, fontSize: 22, color: C.white, textTransform: 'uppercase' }}>Subject tests and mocks</Text>
+                <Text style={{ fontFamily: F.body, fontSize: 12, color: 'rgba(255,255,255,0.75)' }}>{TESTS.filter((t) => t.kind === 'subject').length} subject-wise · {TESTS.filter((t) => t.kind === 'full').length} full-length · in-app and PDF</Text>
+              </View>
+              <Icon name="chevron" size={18} color="rgba(255,255,255,0.6)" />
+            </LinearGradient>
+          </Tap>
+        )}
 
         <View style={{ marginHorizontal: 20, marginTop: 22, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' }}>
           <T v="h2">Subjects</T>

@@ -113,6 +113,30 @@ def main():
                      Paragraph("My notes", H2), ruled(12)]
             counts[name] = build(name, lec["title"], story)
 
+    # Test series (Genesis Batch): question paper, then the answer key with explanations.
+    bank = json.loads((ROOT / "src" / "data" / "testbank.json").read_text())
+    names = {s["id"]: s["name"] for s in data["subjects"]}
+    mk = bank["marking"]
+    for t in bank["tests"]:
+        qs = [bank["questions"][qid] for qid in t["questions"]]
+        name = t["id"]
+        story = [Paragraph("GENESIS BATCH  ·  TEST SERIES", KICK), Paragraph(t["title"], H1),
+                 Paragraph(f"{len(qs)} questions · {t['mins']} minutes · {len(qs) * mk['correct']} marks · +{mk['correct']} for a right answer, "
+                           f"{mk['wrong']} for a wrong one, 0 if left blank", SMALL), Spacer(1, 8)]
+        section = None
+        for i, q in enumerate(qs, 1):
+            block = []
+            if t["kind"] == "full" and q["subject"] != section:
+                section = q["subject"]
+                block.append(Paragraph(f"Section: {names[section]}", H2))
+            opts = "<br/>".join(f"({'abcd'[k]}) {o}" for k, o in enumerate(q["o"]))
+            block += [Paragraph(f"<b>{i}.</b> {q['q']}", BODY), Paragraph(opts, ParagraphStyle("opt", parent=BODY, leftIndent=14, spaceBefore=2, spaceAfter=8))]
+            story.append(KeepTogether(block))
+        story += [PageBreak(), Paragraph("Answer key and explanations", H2)]
+        for i, q in enumerate(qs, 1):
+            story.append(Paragraph(f"<b>{i}. ({'abcd'[q['a']]}) {q['o'][q['a']]}</b> · {q['e']}", ParagraphStyle("ans", parent=BODY, spaceAfter=5)))
+        counts[name] = build(name, t["title"], story)
+
     (ROOT / "src" / "data" / "pdfPages.json").write_text(json.dumps(counts, indent=1) + "\n")
     total = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"{len(counts)} PDFs, {sum(counts.values())} pages, {total / 1024 / 1024:.1f} MB")

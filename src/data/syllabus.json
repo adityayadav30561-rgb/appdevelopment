@@ -415,10 +415,23 @@
       "mrp": 9999,
       "rating": 4.9,
       "learners": 6240,
-      "cover": ["#232C19", "#3B4A2A"],
+      "cover": [
+        "#232C19",
+        "#3B4A2A"
+      ],
       "ink": "#E0B84E",
       "featured": true,
-      "subjects": ["history", "polity", "geography", "economy", "science", "current", "reasoning", "essay"]
+      "subjects": [
+        "history",
+        "polity",
+        "geography",
+        "economy",
+        "science",
+        "current",
+        "reasoning",
+        "essay"
+      ],
+      "tests": true
     },
     {
       "id": "articulate",
@@ -430,9 +443,17 @@
       "mrp": 4999,
       "rating": 4.8,
       "learners": 2980,
-      "cover": ["#1E3560", "#2D4C86"],
+      "cover": [
+        "#1E3560",
+        "#2D4C86"
+      ],
       "ink": "#F6EDD3",
-      "subjects": ["essay", "current", "polity", "economy"]
+      "subjects": [
+        "essay",
+        "current",
+        "polity",
+        "economy"
+      ]
     },
     {
       "id": "free",
@@ -443,9 +464,16 @@
       "price": 0,
       "rating": 4.7,
       "learners": 18400,
-      "cover": ["#E5E9D7", "#CFD7B5"],
+      "cover": [
+        "#E5E9D7",
+        "#CFD7B5"
+      ],
       "ink": "#3B4A2A",
-      "subjects": ["history", "polity", "reasoning"]
+      "subjects": [
+        "history",
+        "polity",
+        "reasoning"
+      ]
     },
     {
       "id": "free2",
@@ -456,9 +484,16 @@
       "price": 0,
       "rating": 4.6,
       "learners": 12700,
-      "cover": ["#DDE3EF", "#C3CFE6"],
+      "cover": [
+        "#DDE3EF",
+        "#C3CFE6"
+      ],
       "ink": "#1E3560",
-      "subjects": ["geography", "science", "current"]
+      "subjects": [
+        "geography",
+        "science",
+        "current"
+      ]
     }
   ]
 }

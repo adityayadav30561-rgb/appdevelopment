@@ -24,7 +24,7 @@ export function InstallPopup() {
     AsyncStorage.getItem(KEY).then((v) => setSnoozed(!!v && Date.now() - Number(v) < SNOOZE_MS));
   }, []);
 
-  const busy = touring || path.startsWith('/duel/match') || path.startsWith('/promotion');
+  const busy = touring || path.startsWith('/duel/match') || path.startsWith('/promotion') || path.startsWith('/exam');
   const offer = Platform.OS === 'web' && !installed && (canInstall || ios) && snoozed === false;
 
   // A moment after the app settles, so it doesn't cover the first screen as it loads.

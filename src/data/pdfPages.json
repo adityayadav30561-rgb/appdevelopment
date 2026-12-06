@@ -46,5 +46,15 @@
  "essay-1": 1,
  "essay-2": 1,
  "essay-3": 1,
- "essay-4": 1
+ "essay-4": 1,
+ "t-history": 3,
+ "t-polity": 3,
+ "t-geography": 3,
+ "t-economy": 3,
+ "t-science": 3,
+ "t-current": 3,
+ "t-reasoning": 3,
+ "t-essay": 3,
+ "t-full-1": 5,
+ "t-full-2": 5
 }

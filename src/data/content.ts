@@ -38,6 +38,7 @@ export type Course = {
   cover: [string, string]; // gradient
   ink: string;
   featured?: boolean;
+  tests?: boolean; // has the test series (subject-wise and full-length mocks)
   subjects: Subject[];
   lessons: Lesson[]; // every video in subject order
 };
@@ -62,6 +63,7 @@ export const COURSES: Course[] = syllabus.batches.map((b) => {
     id: b.id, code: b.code, exam: 'CAPF Assistant Commandant', title: b.title, blurb: b.blurb, instructor: b.instructor,
     price: b.price, mrp: (b as { mrp?: number }).mrp, rating: b.rating, learners: b.learners,
     cover: b.cover as [string, string], ink: b.ink, featured: (b as { featured?: boolean }).featured,
+    tests: (b as { tests?: boolean }).tests,
     subjects, lessons: subjects.flatMap((s) => s.lessons),
   };
 });
