@@ -47,7 +47,12 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+  // The install files always come from the network. Chrome sends what it fetched to Google's
+  // install server, which fetches them again: a stale cached copy makes the install fail and
+  // Chrome falls back to a home-screen shortcut.
+  if (url.pathname === '/manifest.json' || url.pathname.startsWith('/icons/') || url.pathname === '/sw.js') return;
   if (request.mode === 'navigate') event.respondWith(page(request));
-  else if (url.origin === self.location.origin && !url.pathname.startsWith('/pdfs/')) event.respondWith(appFile(request));
+  else if (!url.pathname.startsWith('/pdfs/')) event.respondWith(appFile(request));
   // Videos, PDFs and the duel broker go straight to the network.
 });

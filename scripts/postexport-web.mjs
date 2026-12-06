@@ -47,7 +47,7 @@ const walk = (dir) =>
 const files = walk(dist)
   .map((full) => `/${path.relative(dist, full).split(path.sep).join('/')}`)
   .filter((url) => url !== '/sw.js' && !url.endsWith('.map') && !url.endsWith('metadata.json'))
-  .filter((url) => !url.startsWith('/pdfs/'))
+  .filter((url) => !url.startsWith('/pdfs/') && !url.startsWith('/icons/') && url !== '/manifest.json')
   .filter((url) => !url.includes('/vector-icons/'));
 const precache = ['/', ...files].map((url) => encodeURI(url));
 const version = process.env.EXPO_PUBLIC_BUILD_TIME || String(Date.now());
