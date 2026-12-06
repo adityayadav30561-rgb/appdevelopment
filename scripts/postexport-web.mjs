@@ -29,6 +29,8 @@ const head = `
 `;
 
 html = html.replace(/<meta name="viewport"[^>]*\/?>\s*/, '');
+// Expo's template adds its own theme-color; keep only ours.
+html = html.replace(/<meta name="theme-color"[^>]*\/?>\s*/g, '');
 html = html.replace(/<title>[^<]*<\/title>/, '<title>Vardi</title>');
 html = html.replace('</head>', `${head}</head>`);
 fs.writeFileSync(file, html);
