@@ -14,6 +14,8 @@ import { C } from '@/theme';
 import { GlobalOverlays } from '@/components/GlobalOverlays';
 import { registerServiceWorker } from '@/platform/serviceWorker';
 import { TourOverlay } from '@/components/Tour';
+import { InstallPopup } from '@/components/InstallPopup';
+import '@/platform/install';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 registerServiceWorker();
@@ -66,6 +68,7 @@ export default function RootLayout() {
             </Stack>
             <GlobalOverlays />
             <TourOverlay />
+            <InstallPopup />
           </View>
         </View>
       </SafeAreaProvider>
